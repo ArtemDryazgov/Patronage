@@ -1,6 +1,6 @@
 'use strict';
 const prefix='patronazhi:'+self.registration.scope+':';
-const name=prefix+'v2-final';
+const name=prefix+'v3-final';
 const paths=['./','./index.html','./style.css','./app.js','./backup.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const urls=new Set(paths.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(paths.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}))))));
